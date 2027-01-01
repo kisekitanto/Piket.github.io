@@ -172,8 +172,8 @@ border-left-color:var(--accent);
 
 /* Panel fade-in animation */
 .panel{
-opacity:0;
-transition:opacity .3s var(--transform);
+opacity:1;
+transition:opacity .3s var(--transition);
 }
 .panel.visible{
 opacity:1;
