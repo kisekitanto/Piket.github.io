@@ -110,8 +110,8 @@ setInterval(() => { // cek tidak aktif 30 menit dan pergantian hari
 
 // ===== TABEL PER WAKTU =====
 function opsiNama(n0) { // nama hari ini saja
-  if (!akun) return "";
-  return NAMA[akun].map(n => `<option value="${n}"${n === n0 ? " selected" : ""}>${esc(n)}</option>`).join("");
+  const o = n => "<option" + (n === n0 ? " selected" : "") + ">" + esc(n) + "</option>";
+  return NAMA[akun].map(o).join("");
 }
 function bangun() {
   $("tabel").innerHTML = WAKTU.map((w, wi) => '<section class="panel" data-w="' + wi + '"><div class="head"><h3>' + esc(w) + '</h3><span class="pill"></span></div><div class="tbl"><table><thead><tr><th>No</th><th>Nama</th><th>Job (boleh lebih dari satu)</th><th></th></tr></thead><tbody>' +
@@ -138,7 +138,7 @@ function ubah() { // dipanggil setiap isian berubah
   if (preview) preview.basi = true;
   pesan($("buatMsg"), ""); document.querySelectorAll(".salah").forEach(r => r.classList.remove("salah")); segarkan();
 }
-$("btnKosong").onclick = () => { if (confirm("Yakin ingin mengosongkan daftar piket? Semua pemilihan akan dihapus.")) { draf = baru(); preview = null; bangun(); ubah(); } };
+$("btnKosong").onclick = () => { draf = baru(); preview = null; bangun(); ubah(); };
 $("btnPakai").onclick = () => { draf.tanggal = besokIso(); ubah(); };
 
 // ===== TAMPILAN =====
